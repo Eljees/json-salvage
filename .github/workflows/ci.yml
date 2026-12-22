@@ -47,6 +47,7 @@ jobs:
       - run: npm test
       - run: npm run build
       - name: Smoke test built package (ESM + CJS)
+        shell: bash
         run: |
           node --input-type=module -e "import {repair} from './dist/index.js'; if (repair('{a:1,}') !== '{\"a\":1}') process.exit(1)"
           node -e "const {repair}=require('./dist/index.cjs'); if (repair('{a:1,}') !== '{\"a\":1}') process.exit(1)"
