@@ -46,6 +46,9 @@ const cases: Array<[name: string, input: string, expected: unknown]> = [
   ['missing comma between objects', '[{"a":1} {"a":2}]', [{ a: 1 }, { a: 2 }]],
 
   // comments
+  ['hash comment', '{"a": 1, # note\n "b": 2}', { a: 1, b: 2 }],
+  ['hash inside string during repair', '[# color\r\n"#fff", "# note"]', ['#fff', '# note']],
+  ['hash comment at end', '[1, # unfinished', [1]],
   ['line comment', '{\n"a": 1, // note\n"b": 2\n}', { a: 1, b: 2 }],
   ['block comment', '{"a": /* x */ 1}', { a: 1 }],
 
@@ -110,6 +113,7 @@ describe('repair()', () => {
   }
 
   it('returns valid input unchanged', () => {
+    expect(repair('{"color": "#fff"}')).toBe('{"color": "#fff"}');
     const input = '{"a": 1,   "b": 2}';
     expect(repair(input)).toBe(input);
   });

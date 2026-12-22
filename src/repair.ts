@@ -217,7 +217,7 @@ class LenientParser {
       const c = s[this.i];
       if (isWs(c)) {
         this.i++;
-      } else if (c === '/' && s[this.i + 1] === '/') {
+      } else if (c === '#' || (c === '/' && s[this.i + 1] === '/')) {
         const nl = s.indexOf('\n', this.i);
         this.i = nl === -1 ? s.length : nl + 1;
       } else if (c === '/' && s[this.i + 1] === '*') {
